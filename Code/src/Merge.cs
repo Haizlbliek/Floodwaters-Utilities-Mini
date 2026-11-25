@@ -7,7 +7,7 @@ public static class Merge {
 				if (pair.Value.Any(x => x.filePath.Contains("string.txt")))
 					continue;
 	
-				string resolved = AssetManager.ResolveFilePath(pair.Key.Substring(1));
+				string resolved = AssetManager.ResolveFilePath(pair.Key[1..], skipMergedMods: true);
 				Plugin.Log("pair.Key = " + pair.Key);
 				Plugin.Log("resolved = " + resolved);
 				if (!File.Exists(resolved) || string.IsNullOrEmpty(resolved)) {
