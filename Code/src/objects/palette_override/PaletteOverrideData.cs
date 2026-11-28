@@ -47,8 +47,8 @@ public class PaletteOverrideData : PlacedObject.ResizableObjectData {
 			this.affectSky = array[6].Equals("yes", StringComparison.InvariantCultureIgnoreCase);
 			this.minOpacity = float.Parse(array[7], NumberStyles.Any, CultureInfo.InvariantCulture);
 			this.maxOpacity = float.Parse(array[8], NumberStyles.Any, CultureInfo.InvariantCulture);
-			this.shape = (Shape) Shape.Parse(typeof(Shape), array[9], true);
-			this.gradientStyle = (GradientStyle) GradientStyle.Parse(typeof(GradientStyle), array[10], true);
+			this.shape = new Shape(array[9], false);
+			this.gradientStyle = new GradientStyle(array[10], false);
 			this.gradientValue = float.Parse(array[11], NumberStyles.Any, CultureInfo.InvariantCulture);
 			this.hue = float.Parse(array[12], NumberStyles.Any, CultureInfo.InvariantCulture);
 			this.saturation = float.Parse(array[13], NumberStyles.Any, CultureInfo.InvariantCulture);
@@ -64,10 +64,10 @@ public class PaletteOverrideData : PlacedObject.ResizableObjectData {
 			this.fadePalettes = new List<(int, float)>(count);
 			for (int i = 0; i < count; i++) {
 				int p = 22 + 2 * i;
-				this.fadePalettes[i] = (
+				this.fadePalettes.Add((
 					int.Parse(array[p], NumberStyles.Any, CultureInfo.InvariantCulture),
 					float.Parse(array[p + 1], NumberStyles.Any, CultureInfo.InvariantCulture)
-				);
+				));
 			}
 
 			this.unrecognizedAttributes = SaveUtils.PopulateUnrecognizedStringAttrs(array, count * 2 + 22);
