@@ -44,6 +44,7 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<PlacedObject.Type> CloverDodderPO = new("CloverDodder");
 	public static Enum<PlacedObject.Type> ExitLockPO = new("ExitLock");
 	public static Enum<PlacedObject.Type> ExitKeyPO = new("ExitKey");
+	public static Enum<PlacedObject.Type> ExitKeyAreaPO = new("ExitKeyArea");
 	public static Enum<PlacedObject.Type> LanternfruitPO = new("Lanternfruit");
 
 	public static Enum<ObjectsPage.DevObjectCategories> FloodwatersCategory = new("Floodwaters");

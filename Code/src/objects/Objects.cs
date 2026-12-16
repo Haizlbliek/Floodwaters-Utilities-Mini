@@ -494,6 +494,15 @@ public static class Objects {
 		);
 
 		ObjectRegistry.Register(
+			new PlaceableDefinition<ExitKeyArea>(
+				Enums.ExitKeyAreaPO,
+				pObj => new ExitKeyData(pObj),
+				(owner, idString, parentNode, pObj, name) => new ExitKeyAreaRepresentation(owner, idString, parentNode, pObj),
+				(pObj, self) => new ExitKeyArea(self, pObj)
+			)
+		);
+
+		ObjectRegistry.Register(
 			new PlaceableDefinition<PaletteOverride>(
 				Enums.PaletteOverridePO,
 				pObj => new PaletteOverrideData(pObj),
