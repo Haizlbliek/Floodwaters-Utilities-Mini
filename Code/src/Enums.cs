@@ -33,6 +33,8 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<PlacedObject.Type> IceCubePO = new("IceCube");
 	public static Enum<PlacedObject.Type> LittleIceCubesPO = new("LittleIceCubes");
 	public static Enum<PlacedObject.Type> ColoredSparksPO = new("ColoredSparks");
+	public static Enum<PlacedObject.Type> ColoredZapCoilPO = new("ColoredZapCoil");
+	public static Enum<PlacedObject.Type> ColoredZapCoilLightPO = new("ColoredZapCoilLight");
 	public static Enum<PlacedObject.Type> LightSource3dPO = new("3dLightSource");
 	public static Enum<PlacedObject.Type> ColoredLightSource3dPO = new("Colored3dLightSource");
 	public static Enum<PlacedObject.Type> VerticalGatePositionPO = new("VerticalGatePosition");

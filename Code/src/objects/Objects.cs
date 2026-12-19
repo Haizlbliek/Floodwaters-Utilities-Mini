@@ -324,6 +324,24 @@ public static class Objects {
 		);
 
 		ObjectRegistry.Register(
+			new PlaceableDefinition<ColoredZapCoil>(
+				Enums.ColoredZapCoilPO,
+				pObj => new ColoredZapCoilData(pObj),
+				(owner, idString, parentNode, pObj, name) => new ColoredZapCoilRepresentation(owner, idString, parentNode, pObj, name),
+				(pObj, self) => new ColoredZapCoil(self, pObj)
+			)
+		);
+
+		ObjectRegistry.Register(
+			new PlaceableDefinition<ColoredZapCoilLight>(
+				Enums.ColoredZapCoilLightPO,
+				pObj => new ColoredZapCoilLightData(pObj),
+				(owner, idString, parentNode, pObj, name) => new ColoredZapCoilLightRepresentation(owner, idString, parentNode, pObj, name),
+				(pObj, self) => new ColoredZapCoilLight(self, pObj)
+			)
+		);
+
+		ObjectRegistry.Register(
 			new PlaceableDefinition<LightSource3d>(
 				Enums.LightSource3dPO,
 				pObj => new LightSource3dData(pObj),
