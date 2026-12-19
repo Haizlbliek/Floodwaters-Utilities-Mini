@@ -267,10 +267,13 @@ public class CloverDodder : UpdatableAndDeletable, IDrawable {
 	}
 
 	public void AddToContainer(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, FContainer newContatiner) {
+		Random.State state = Random.state;
+		Random.InitState(this.pObj.pos.GetHashCode());
 		foreach (FSprite sprite in sLeaser.sprites) {
 			sprite.RemoveFromContainer();
 			(Random.value > 0.5f ? rCam.ReturnFContainer("Items") : rCam.ReturnFContainer("Background")).AddChild(sprite);
 		}
+		Random.state = state;
 	}
 
 	public void DrawSprites(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, float timeStacker, Vector2 camPos) {
@@ -309,6 +312,8 @@ public class CloverDodder : UpdatableAndDeletable, IDrawable {
 	public void ApplyPalette(RoomCamera.SpriteLeaser sLeaser, RoomCamera rCam, RoomPalette palette) {
 		int ecol = this.Data.colorType == CloverDodderData.ColorType.EffectColorB ? 1 : 0;
 
+		Random.State state = Random.state;
+		Random.InitState(this.pObj.pos.GetHashCode());
 		if (this.Data.colorType == CloverDodderData.ColorType.Dead) {
 			for (int i = 0; i < this.strings.Count; i++) {
 				int x = Random.Range(0, 10);
@@ -325,6 +330,7 @@ public class CloverDodder : UpdatableAndDeletable, IDrawable {
 				sLeaser.sprites[i].color = Color.Lerp(palette.texture.GetPixel(30, 4 - 2 * ecol), palette.texture.GetPixel(30, 5 - 2 * ecol), Random.value);
 			}
 		}
+		Random.state = state;
 	}
 
 	public class String {
