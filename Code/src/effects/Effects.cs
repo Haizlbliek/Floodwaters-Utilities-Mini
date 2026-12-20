@@ -1,13 +1,32 @@
+using Floodwaters.Registry;
 
 namespace Floodwaters.Effects;
 
 public static class Effects {
+	public static void RegisterEffects() {
+		EffectRegistry.Register(Enums.ElectricDeathCustomization)
+			.AddSlider("Red", 1f)
+			.AddSlider("Green", 0f)
+			.AddSlider("Blue", 0f)
+			.AddSlider("Constant Amount", 0f);
+	}
+
 	public static void Initialize() {
+		RegisterEffects();
+
+		On.RoomSettings.RoomEffect.GetSliderCount += On_RoomEffect_GetSliderCount;
+		On.RoomSettings.RoomEffect.GetSliderName += On_RoomEffect_GetSliderName;
+		On.RoomSettings.RoomEffect.GetSliderDefault += On_RoomEffect_GetSliderDefault;
+
+		On.DevInterface.RoomSettingsPage.Refresh += On_RoomSettingsPage_Refresh;
 		On.DevInterface.RoomSettingsPage.DevEffectGetCategoryFromEffectType += On_RoomSettingsPage_DevEffectGetCategoryFromEffectType;
 		On.RoomCamera.ApplyPalette += On_RoomCamera_ApplyPalette;
 		On.Room.Loaded += On_Room_Loaded;
+		On.Room.AddObject += On_Room_AddObject;
 		On.RoomPreprocessor.DecompressStringToAImaps += a;
 		On.DeathFallGraphic.RoomRequiresDeathFall += On_DeathFallGraphic_RoomRequiresDeathFall;
+		On.BodyChunk.Update += On_BodyChunk_Update;
+
 		EoCFanSpeed.Initialize();
 		Hypothermia.Initialize();
 		WaterEffects.Initialize();
@@ -16,16 +35,54 @@ public static class Effects {
 	}
 
 	public static void Cleanup() {
+		On.RoomSettings.RoomEffect.GetSliderCount -= On_RoomEffect_GetSliderCount;
+		On.RoomSettings.RoomEffect.GetSliderName -= On_RoomEffect_GetSliderName;
+		On.RoomSettings.RoomEffect.GetSliderDefault -= On_RoomEffect_GetSliderDefault;
+
+		On.DevInterface.RoomSettingsPage.Refresh -= On_RoomSettingsPage_Refresh;
 		On.DevInterface.RoomSettingsPage.DevEffectGetCategoryFromEffectType -= On_RoomSettingsPage_DevEffectGetCategoryFromEffectType;
 		On.RoomCamera.ApplyPalette -= On_RoomCamera_ApplyPalette;
 		On.Room.Loaded -= On_Room_Loaded;
+		On.Room.AddObject -= On_Room_AddObject;
 		On.RoomPreprocessor.DecompressStringToAImaps -= a;
 		On.DeathFallGraphic.RoomRequiresDeathFall -= On_DeathFallGraphic_RoomRequiresDeathFall;
+		On.BodyChunk.Update -= On_BodyChunk_Update;
+
 		EoCFanSpeed.Cleanup();
 		Hypothermia.Cleanup();
 		WaterEffects.Cleanup();
 		SKLightningSaturation.Cleanup();
 		RainRotation.Cleanup();
+	}
+
+	private static int On_RoomEffect_GetSliderCount(On.RoomSettings.RoomEffect.orig_GetSliderCount orig, RoomSettings.RoomEffect.Type type) {
+		if (EffectRegistry.TryGetRegistration(type, out EffectRegistry registration)) {
+			return registration.SliderCount;
+		}
+
+		return orig(type);
+	}
+
+	private static string On_RoomEffect_GetSliderName(On.RoomSettings.RoomEffect.orig_GetSliderName orig, RoomSettings.RoomEffect.Type type, int index) {
+		if (EffectRegistry.TryGetRegistration(type, out EffectRegistry registration)) {
+			return registration.SliderName(index);
+		}
+
+		return orig(type, index);
+	}
+
+	private static float On_RoomEffect_GetSliderDefault(On.RoomSettings.RoomEffect.orig_GetSliderDefault orig, RoomSettings.RoomEffect.Type type, int index) {
+		if (EffectRegistry.TryGetRegistration(type, out EffectRegistry registration)) {
+			return registration.SliderDefault(index);
+		}
+
+		return orig(type, index);
+	}
+
+	private static void On_RoomSettingsPage_Refresh(On.DevInterface.RoomSettingsPage.orig_Refresh orig, RoomSettingsPage self) {
+		orig(self);
+
+		RefreshEffects(self.RoomSettings.room);
 	}
 
 	private static CreatureSpecificAImap[] a(On.RoomPreprocessor.orig_DecompressStringToAImaps orig, string s, AImap aimap) {
@@ -100,6 +157,28 @@ public static class Effects {
 		}
 	}
 
+	private static void RefreshEffects(Room self) {
+		ElectricDeath electricDeath = self.updateList.OfType<ElectricDeath>().FirstOrDefault();
+		CustomElectricDeath customElectricDeath = self.updateList.OfType<CustomElectricDeath>().FirstOrDefault();
+
+		RoomSettings.RoomEffect effect = self.roomSettings.effects.FirstOrDefault(x => x.type == Enums.ElectricDeathCustomization);
+		if (effect == null) {
+			customElectricDeath?.Destroy();
+			return;
+		}
+
+		electricDeath?.Destroy();
+
+		if (customElectricDeath != null)
+			return;
+
+		RoomSettings.RoomEffect strengthEffect = self.roomSettings.GetEffect(RoomSettings.RoomEffect.Type.ElectricDeath);
+		if (strengthEffect != null) {
+			customElectricDeath = new CustomElectricDeath(strengthEffect, effect, self);
+			self.AddObject(customElectricDeath);
+		}
+	}
+
 	private static void On_Room_Loaded(On.Room.orig_Loaded orig, Room self) {
 		orig(self);
 
@@ -109,6 +188,15 @@ public static class Effects {
 		if (self.roomSettings.DangerType == Enums.HeatDanger) {
 			self.AddObject(new HeatDanger(self));
 		}
+
+		RefreshEffects(self);
+	}
+
+	private static void On_Room_AddObject(On.Room.orig_AddObject orig, Room self, UpdatableAndDeletable obj) {
+		if (obj is ElectricDeath && self.roomSettings.effects.Any(x => x.type == Enums.ElectricDeathCustomization))
+			return;
+
+		orig(self, obj);
 	}
 
 	private static bool On_DeathFallGraphic_RoomRequiresDeathFall(On.DeathFallGraphic.orig_RoomRequiresDeathFall orig, Room room) {
@@ -117,5 +205,19 @@ public static class Effects {
 		}
 
 		return orig(room);
+	}
+
+	private static void On_BodyChunk_Update(On.BodyChunk.orig_Update orig, BodyChunk self) {
+		RoomSettings.RoomEffect effect = self.owner?.room?.roomSettings.GetEffect(Enums.WaterExtraBuoyancy);
+		if (effect == null) {
+			orig(self);
+			return;
+		}
+
+		float original = self.owner.buoyancy;
+		float scale = Mathf.Pow(3.1623f, effect.amount);
+		self.owner.buoyancy = original * scale;
+		orig(self);
+		self.owner.buoyancy = original;
 	}
 }

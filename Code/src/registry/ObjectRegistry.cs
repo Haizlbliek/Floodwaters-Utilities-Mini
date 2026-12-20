@@ -18,10 +18,20 @@ public static class ObjectRegistry {
 	}
 
 	public static bool TryGetDefinition(PlacedObject.Type type, out IPlaceableDefinition definition) {
+		if (type.index == -1) {
+			definition = null;
+			return false;
+		}
+
 		return definitionsByType.TryGetValue(type, out definition);
 	}
 
 	public static bool TryGetDefinition(AbstractPhysicalObject.AbstractObjectType type, out IAbstractPlaceableDefinition definition) {
+		if (type.index == -1) {
+			definition = null;
+			return false;
+		}
+
 		definition = definitions.OfType<IAbstractPlaceableDefinition>().FirstOrDefault(x => x.AbstractObjectType == type);
 		return definition != null;
 	}

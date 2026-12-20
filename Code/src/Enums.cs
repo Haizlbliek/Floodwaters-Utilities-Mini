@@ -64,6 +64,8 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<RoomSettings.RoomEffect.Type> Hypothermia = new("Hypothermia");
 	public static Enum<RoomSettings.RoomEffect.Type> NoDeathFallGradient = new("NoDeathFallGradient");
 	public static Enum<RoomSettings.RoomEffect.Type> RainRotation = new("RainRotation");
+	public static Enum<RoomSettings.RoomEffect.Type> ElectricDeathCustomization = new("ElectricDeathCustomization");
+	public static Enum<RoomSettings.RoomEffect.Type> WaterExtraBuoyancy = new("WaterExtraBuoyancy");
 
 	public static Enum<RoomRain.DangerType> HeatDanger = new("Heat");
 	public static Enum<Creature.DamageType> BurnDamageType = new("Burn");

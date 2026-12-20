@@ -7,10 +7,9 @@ public static class Assets {
 		"FW3dLightSource",
 		"FWColoredDeepProcessing",
 		"FWColoredFlameJet", "FWColoredFlameJetGlow",
-		"FWHeatLevel",
+		"FWHeatLevel", "FWDeathRain", "FWElectricDeathCustomization",
 		"FWWaterSlush", "FWWaterSludge", "FWStraightDeepWater",
 		"FWEffectColor", "FWEffectColorCircle", "FWPaletteOverride",
-		"FWDeathRain",
 	];
 
 	public static readonly int ShadPropFWBloomType = Shader.PropertyToID("_FWBloomType");
