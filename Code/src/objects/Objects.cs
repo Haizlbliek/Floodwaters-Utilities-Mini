@@ -26,6 +26,8 @@ public static class Objects {
 		On.LightSource.InitiateSprites += On_LightSource_InitiateSprites;
 		On.LightSource.DrawSprites += On_LightSource_DrawSprites;
 		On.ShortcutGraphics.GenerateSprites += On_ShortcutGraphics_GenerateSprites;
+		On.TerrainManager.ObstructsTile_int_int += On_TerrainManager_ObstructsTile;
+		On.TerrainManager.TileAccessibility += On_TerrainManager_TileAccessibility;
 
 		VerticalGateManager.Initialize();
 		ColoredFlameJet.Initialize();
@@ -55,6 +57,8 @@ public static class Objects {
 		On.LightSource.InitiateSprites -= On_LightSource_InitiateSprites;
 		On.LightSource.DrawSprites -= On_LightSource_DrawSprites;
 		On.ShortcutGraphics.GenerateSprites -= On_ShortcutGraphics_GenerateSprites;
+		On.TerrainManager.ObstructsTile_int_int -= On_TerrainManager_ObstructsTile;
+		On.TerrainManager.TileAccessibility -= On_TerrainManager_TileAccessibility;
 
 		VerticalGateManager.Cleanup();
 		ColoredFlameJet.Cleanup();
@@ -968,5 +972,29 @@ public static class Objects {
 				self.entranceSprites[i, 0].element = Futile.atlasManager.GetElementWithName("lock");
 			}
 		}
+	}
+
+	private static bool On_TerrainManager_ObstructsTile(On.TerrainManager.orig_ObstructsTile_int_int orig, TerrainManager self, int x, int y) {
+		for (int i = 0; i < self.terrainList.Count; i++) {
+			TerrainManager.ITerrain terrain = self.terrainList[i];
+			if (terrain.ObstructsTile(x, y)) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static AItile.Accessibility On_TerrainManager_TileAccessibility(On.TerrainManager.orig_TileAccessibility orig, TerrainManager self, int x, int y) {
+		for (int i = 0; i < self.terrainList.Count; i++) {
+			TerrainManager.ITerrain terrain = self.terrainList[i];
+			if (terrain.ObstructsTile(x, y)) {
+				return terrain.BurrowAllowed ? AItile.Accessibility.Sand : AItile.Accessibility.Solid;
+			}
+			if (terrain.ObstructsTile(x, y - 1)) {
+				return AItile.Accessibility.CurvedFloor;
+			}
+		}
+		return (AItile.Accessibility) (-1);
 	}
 }
