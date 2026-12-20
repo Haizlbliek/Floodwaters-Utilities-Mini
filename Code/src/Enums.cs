@@ -9,6 +9,7 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<AbstractPhysicalObject.AbstractObjectType> Lillypad = new("Lillypad");
 	public static Enum<AbstractPhysicalObject.AbstractObjectType> IceCube = new("IceCube");
 	public static Enum<AbstractPhysicalObject.AbstractObjectType> Lanternfruit = new("Lanternfruit");
+	public static Enum<AbstractPhysicalObject.AbstractObjectType> Icicle = new("Icicle");
 
 	public static Enum<PlacedObject.Type> CactusPO = new("Cactus");
 	public static Enum<PlacedObject.Type> SandDripPO = new("SandDrip");
@@ -48,6 +49,7 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<PlacedObject.Type> ExitKeyPO = new("ExitKey");
 	public static Enum<PlacedObject.Type> ExitKeyAreaPO = new("ExitKeyArea");
 	public static Enum<PlacedObject.Type> LanternfruitPO = new("Lanternfruit");
+	public static Enum<PlacedObject.Type> IcicleSpotPO = new("IcicleSpot");
 
 	public static Enum<ObjectsPage.DevObjectCategories> FloodwatersCategory = new("Floodwaters");
 	public static Enum<RoomSettingsPage.DevEffectsCategories> FloodwatersEffectCategory = new("Floodwaters");
@@ -67,8 +69,11 @@ public class Enums : EnumRegistry<Enums> {
 	public static Enum<Creature.DamageType> BurnDamageType = new("Burn");
 
 	public static Enum<SoundID> HeatDangerLoop = new("FW_HeatDangerLoop");
+	public static Enum<SoundID> IceShatter = new("FW_IceShatter");
 
 	public static Enum<PlacedObject.LightSourceData.BlinkType> Flicker = new("Flicker");
 
 	public static Enum<DevUISignalType> Edited = new("Edited");
+
+	public static Enum<Weapon.Mode> WeaponModeIceFalling = new("IceFalling");
 }

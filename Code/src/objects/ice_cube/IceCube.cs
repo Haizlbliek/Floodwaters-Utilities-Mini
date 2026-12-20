@@ -59,10 +59,10 @@ public class IceCube : PhysicalObject, IDrawable, TerrainManager.ITerrain {
 		this.rotPush = Mathf.Lerp(this.rotPush, 0f, 0.5f);
 	}
 
-	public Color GetColor(float lightness, RoomCamera rCam) {
+	public static Color GetIceColor(float lightness, RoomCamera rCam, Color snowColor) {
 		return Color.Lerp(
 			Color.Lerp(rCam.currentPalette.waterSurfaceColor1, rCam.currentPalette.waterSurfaceColor2, lightness * 2f),
-			this.snowColor,
+			snowColor,
 			lightness * 2f - 1.0f
 		);
 	}
@@ -112,10 +112,10 @@ public class IceCube : PhysicalObject, IDrawable, TerrainManager.ITerrain {
 		for (int i = 0; i < mesh.triangles.Length / 2; i += 2) {
 			float left = i / (float) mesh.triangles.Length * 2f;
 			float right = (i + 1) / (float) mesh.triangles.Length * 2f;
-			mesh.verticeColors[i * 2 + 0] = this.GetColor(1f, rCam);
-			mesh.verticeColors[i * 2 + 1] = this.GetColor(1f - (1f - bottomLightness) * Mathf.Sin(Mathf.Acos(left * 1.5f - 0.75f)), rCam);
-			mesh.verticeColors[i * 2 + 2] = this.GetColor(1f, rCam);
-			mesh.verticeColors[i * 2 + 3] = this.GetColor(1f - (1f - bottomLightness) * Mathf.Sin(Mathf.Acos(right * 1.5f - 0.75f)), rCam);
+			mesh.verticeColors[i * 2 + 0] = GetIceColor(1f, rCam, this.snowColor);
+			mesh.verticeColors[i * 2 + 1] = GetIceColor(1f - (1f - bottomLightness) * Mathf.Sin(Mathf.Acos(left * 1.5f - 0.75f)), rCam, this.snowColor);
+			mesh.verticeColors[i * 2 + 2] = GetIceColor(1f, rCam, this.snowColor);
+			mesh.verticeColors[i * 2 + 3] = GetIceColor(1f - (1f - bottomLightness) * Mathf.Sin(Mathf.Acos(right * 1.5f - 0.75f)), rCam, this.snowColor);
 		}
 	}
 

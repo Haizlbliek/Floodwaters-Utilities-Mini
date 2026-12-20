@@ -1,3 +1,4 @@
 [MERGE]
 FW_HeatDangerLoop : FW_HeatDanger
+FW_IceShatter : FW_IceShatter1/minVol=0.1/maxVol=0.2/minPitch=0.8/maxPitch=1.2, FW_IceShatter2/minVol=0.1/maxVol=0.2/minPitch=0.8/maxPitch=1.2, FW_IceShatter3/minVol=0.1/maxVol=0.2/minPitch=0.8/maxPitch=1.2, FW_IceShatter4/minVol=0.1/maxVol=0.2/minPitch=0.8/maxPitch=1.2, FW_IceShatter5/minVol=0.1/maxVol=0.2/minPitch=0.8/maxPitch=1.2
 [ENDMERGE]

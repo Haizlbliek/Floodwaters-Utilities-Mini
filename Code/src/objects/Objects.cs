@@ -528,6 +528,30 @@ public static class Objects {
 				(pObj, self) => new PaletteOverride(self, pObj)
 			)
 		);
+
+		ObjectRegistry.Register(
+			new PlaceableDefinition<UpdatableAndDeletable>(
+				Enums.IcicleSpotPO,
+				pObj => new PlacedObject.ResizableObjectData(pObj),
+				(owner, idString, parentNode, pObj, name) => new ResizeableObjectRepresentation(owner, idString, parentNode, pObj, name, true),
+				null
+			) {
+				OnRoomLoadedAction = (self, room, pObj, firstTimeRealized) => {
+					List<IntVector2> ceilingTiles = WaterDripSource.FindCeilingTiles(room, pObj.pos, (pObj.data as PlacedObject.ResizableObjectData).Rad);
+					if (ceilingTiles.Count == 0)
+						return;
+
+					for (int i = 0; i < 2; i++) {
+						foreach (IntVector2 tile in ceilingTiles) {
+							Icicle.AbstractIcicle apo = new Icicle.AbstractIcicle(room.world, null, room.GetWorldCoordinate(tile + new IntVector2(0, -1)), room.game.GetNewID()) {
+								stuckInWallCycles = -50
+							};
+							room.abstractRoom.AddEntity(apo);
+						}
+					}
+				}
+			}
+		);
 	}
 
 	private static Player.ObjectGrabability On_Player_Grabability(On.Player.orig_Grabability orig, Player self, PhysicalObject obj) {
@@ -544,6 +568,9 @@ public static class Objects {
 			return Player.ObjectGrabability.OneHand;
 
 		if (obj is Lanternfruit)
+			return Player.ObjectGrabability.OneHand;
+
+		if (obj is Icicle)
 			return Player.ObjectGrabability.OneHand;
 
 		return orig(self, obj);
@@ -681,6 +708,10 @@ public static class Objects {
 
 		if (self.type == Enums.Lanternfruit) {
 			self.realizedObject = new Lanternfruit(self);
+		}
+
+		if (self.type == Enums.Icicle) {
+			self.realizedObject = new Icicle(self);
 		}
 	}
 

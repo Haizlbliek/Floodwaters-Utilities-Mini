@@ -22,8 +22,8 @@
 		},
 		"FWLillypadDetails.png": {
 			"frame": {
-				"x": 100,
-				"y": 0,
+				"x": 0,
+				"y": 100,
 				"w": 100,
 				"h": 100
 			},
@@ -40,30 +40,150 @@
 				"h": 100
 			}
 		},
-		"FWCactus0.png": {
+		"Icicle0.png": {
 			"frame": {
-				"x": 0,
-				"y": 100,
-				"w": 32,
-				"h": 32
+				"x": 100,
+				"y": 0,
+				"w": 6,
+				"h": 53
 			},
 			"rotated": false,
 			"trimmed": false,
 			"sourceSize": {
-				"w": 32,
-				"h": 32
+				"w": 6,
+				"h": 53
 			},
 			"spriteSourceSize": {
 				"x": 0,
 				"y": 0,
-				"w": 32,
-				"h": 32
+				"w": 6,
+				"h": 53
 			}
 		},
 		"FWCactus1.png": {
 			"frame": {
 				"x": 100,
-				"y": 100,
+				"y": 53,
+				"w": 32,
+				"h": 32
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 32,
+				"h": 32
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 32,
+				"h": 32
+			}
+		},
+		"Icicle1.png": {
+			"frame": {
+				"x": 106,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 6,
+				"h": 53
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			}
+		},
+		"Icicle3.png": {
+			"frame": {
+				"x": 112,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 6,
+				"h": 53
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			}
+		},
+		"Icicle4.png": {
+			"frame": {
+				"x": 118,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 6,
+				"h": 53
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			}
+		},
+		"Icicle5.png": {
+			"frame": {
+				"x": 124,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 6,
+				"h": 53
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			}
+		},
+		"Icicle2.png": {
+			"frame": {
+				"x": 130,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			},
+			"rotated": false,
+			"trimmed": false,
+			"sourceSize": {
+				"w": 6,
+				"h": 53
+			},
+			"spriteSourceSize": {
+				"x": 0,
+				"y": 0,
+				"w": 6,
+				"h": 53
+			}
+		},
+		"FWCactus3.png": {
+			"frame": {
+				"x": 100,
+				"y": 85,
 				"w": 32,
 				"h": 32
 			},
@@ -82,8 +202,8 @@
 		},
 		"FWCactus2.png": {
 			"frame": {
-				"x": 32,
-				"y": 100,
+				"x": 100,
+				"y": 117,
 				"w": 32,
 				"h": 32
 			},
@@ -100,10 +220,10 @@
 				"h": 32
 			}
 		},
-		"FWCactus3.png": {
+		"FWCactus0.png": {
 			"frame": {
-				"x": 64,
-				"y": 100,
+				"x": 100,
+				"y": 149,
 				"w": 32,
 				"h": 32
 			},
@@ -122,11 +242,11 @@
 		}
 	},
 	"meta": {
-		"app": "https://goofybox-studios.github.io/tools/texture_packer",
-		"image": "Floodwaters-Mini",
+		"app": "https://haizlbliek.github.io/texture_packer",
+		"image": "Floodwaters-Mini.png",
 		"size": {
-			"w": 200,
-			"h": 132
+			"w": 136,
+			"h": 200
 		}
 	}
 }
